@@ -1,0 +1,7 @@
+/* Generated automatically. */
+static const char configuration_arguments[] = "/home/RTDOMAIN/jenkins/workspace/sdk-builder/gcc-4.8/configure --prefix=/tmp/builder-jenkins/rsdk-4.8.5-2521/release/rsdk-4.8.5/linux/uclibc --build=i686-pc-linux --host=i686-pc-linux --target=mips-linux-uclibc --enable-languages=c,c++ --enable-threads --enable-shared --enable-lto --enable-multilib --enable-target-optspace --enable-__cxa_atexit --enable-linker-build-id --disable-sjlj-exceptions --disable-decimal-float --enable-tls --disable-nls --disable-libatomic --disable-libssp --disable-libgomp --disable-libmudflap --disable-libquadmath --disable-libffi --disable-libitm --disable-libstdc__-v3 --disable-libsanitizer --disable-fixed-point --with-arch=4181 --with-gnu-ld --with-gnu-as --with-dwarf2 --with-headers=yes --with-sdk=rsdk --with-sysroot='/tmp/builder-jenkins/rsdk-4.8.5-2521/release/rsdk-4.8.5/linux/uclibc' --with-build-sysroot=/tmp/builder-jenkins/rsdk-4.8.5-2521/release/rsdk-4.8.5/linux/uclibc --with-pkgversion='Realtek RSDK-4.8.5p1 Build 2521' --with-mpfr=/tmp/builder-jenkins/rsdk-4.8.5-2521/stage/rsdk-4.8.5/uclibc/mpfr-build/out --with-gmp=/tmp/builder-jenkins/rsdk-4.8.5-2521/stage/rsdk-4.8.5/uclibc/gmp-build/out --with-mpc=/tmp/builder-jenkins/rsdk-4.8.5-2521/stage/rsdk-4.8.5/uclibc/mpc-build/out --with-mips-plt";
+static const char thread_model[] = "posix";
+
+static const struct {
+  const char *name, *value;
+} configure_default_options[] = { { "arch", "4181" }, { "llsc", "llsc" }, { "mips-plt", "plt" } };
