@@ -13,6 +13,10 @@ Toolchains and SDK materials for Realtek **RTS3903** IP-camera SoCs (Lexra/Tarok
 
 Both toolchains target `mips-linux-uclibc` (MIPS32r1 / RLX, `-mips32 -msoft-float`).
 
+Release assets (SHA-256):
+- `rsdk-4.8.5-5281-EL-3.10-u0.9.33-m32fut-161202.tar.gz` — `bc9dd52f341c855db3ce5fd43c22c81eb0f94069ba183de85806aa54e140929c`
+- `rsdk-6.4.1-5281-EL-4.9-u1.0-m32fut-180611.tar.gz` — `fa850f4fb6e452d47be17cd00df8899d65fc525634e9e6c5b9b8d56e75158e4c`
+
 ## SDK (librtscamkit / RTS3903N)
 
 [`sdk/rts3903n/`](sdk/rts3903n/) contains RTS3903N userspace SDK headers and prebuilt shared libraries (from the Yi-RTS3903N RTSP server project):
