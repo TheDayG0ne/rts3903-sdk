@@ -49,6 +49,13 @@ cmake --build build-ipctool --target ipctool ipcinfo -j
 
 `-D_GNU_SOURCE` is needed with uClibc 0.9.33 for `O_CLOEXEC`.
 
+## Collected vendor GPL/SDK bundles
+
+See [`sdks/`](sdks/) for curated extracted parts and release-asset links (original tarballs published as release assets):
+
+- **D-Link DCS-6100LH v1.x GPL** (`rts3903_sdk_v3.1.1`, RTS3903/3903N/3904, Linux 4.9, Buildroot) — includes `rtscore`/rtstream samples, board/configs, and (in original tarball) kernel/bootloader/drivers/app/lib source.
+- **TP-Link Tapo C200 v1 GPL** (`camera_slp_realtek_c200`, RTS3903, Linux 3.10.27, RSDK-4.8.5p1) — same SoC family / kernel+toolchain line as PST-G90B.
+
 ## Provenance
 
 - Toolchains (`rsdk-4.8.5-5281-EL-3.10-u0.9.33-m32fut-161202`, `rsdk-6.4.1-5281-EL-4.9-u1.0-m32fut-180611`): [code-explorer1234/RTS3903N-rsdk-4.8.5-5281](https://github.com/code-explorer1234/RTS3903N-rsdk-4.8.5-5281) @ `a3765defbcb167ce461c5fa415b05f41f236d24a`.

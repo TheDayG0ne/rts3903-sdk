@@ -1,0 +1,25 @@
+diff -uprN json-c-0.13-bak/arraylist.c json-c-0.13/arraylist.c
+--- json-c-0.13-bak/arraylist.c	2018-08-03 16:24:51.446105755 +0800
++++ json-c-0.13/arraylist.c	2018-08-03 16:26:21.012542784 +0800
+@@ -100,8 +100,19 @@ array_list_put_idx(struct array_list *ar
+   if(array_list_expand_internal(arr, idx+1)) return -1;
+   if(idx < arr->length && arr->array[idx])
+     arr->free_fn(arr->array[idx]);
+-  arr->array[idx] = data;
+-  if(arr->length <= idx) arr->length = idx + 1;
++
++  if (data) {
++    arr->array[idx] = data;
++    if(arr->length <= idx) arr->length = idx + 1;
++  } else {
++    for (int i = idx; i < arr->length - 1; i++)
++      arr->array[i] = arr->array[i+1];
++
++    if (idx < arr->length) {
++      arr->array[arr->length-1] = NULL;
++      arr->length--;
++    }
++  }
+   return 0;
+ }
+ 

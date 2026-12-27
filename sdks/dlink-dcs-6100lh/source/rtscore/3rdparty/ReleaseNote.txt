@@ -1,0 +1,16 @@
+# Release Note
+
+## 2018/9/21
+
+### Release Files
+- libAAC_IPcam.a
+- libAAC_IPcam.so
+- libAecNs_IPcam.a
+- libAecNs_IPcam.so
+- libMP3_IPcam.a
+- libMP3_IPcam.so
+
+### Content
+- Toolchain = rsdk-6.4.1-5281-EL-4.9-u1.0-m32ut-180910p.
+- Compiler option = -O3.
+- HW check will check additional value 0x3.

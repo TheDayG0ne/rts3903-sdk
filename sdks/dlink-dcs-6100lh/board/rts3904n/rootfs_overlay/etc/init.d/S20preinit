@@ -1,0 +1,47 @@
+#!/bin/sh
+#
+# Run the preinit scripts
+#
+
+start() {
+	find /sys/bus/usb/devices -type f -name 'uevent' -maxdepth 3 -follow \
+		| while read dev_event; do
+		echo add > $dev_event;
+        done
+
+	#preinit script
+        export PREINIT=1
+        if [ -d /etc/preinit ]; then
+                for pi_source_file in /etc/preinit/*; do
+                        . $pi_source_file
+                done
+        fi
+        unset PREINIT
+
+	#set sys_tz
+        if [ -x /sbin/hwclock ]; then
+                hwclock -ut
+        fi
+}
+
+stop() {
+	:
+}
+
+case "$1" in
+  start)
+        start
+        ;;
+  stop)
+        stop
+        ;;
+  restart|reload)
+        stop
+        start
+        ;;
+  *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+esac
+
+exit $?

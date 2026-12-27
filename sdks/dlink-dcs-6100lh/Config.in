@@ -1,0 +1,32 @@
+config BR2_OPTION_OVERRIDE
+	bool "Switch On to override some buildroot options"
+	default n
+	depends on BR2_mips || BR2_mipsel
+	help
+	  Some RSDK components require specific override to buildroot
+	  default options.
+
+config BR2_GCC_TARGET_ARCH
+	string "RSDK toolchain -march override"
+	depends on BR2_OPTION_OVERRIDE
+	help
+	  The buildroot calculates -march=mips32 for Generic MIPS32 arch,
+	  however this is not expected by RSDK toolchain, which expects
+	  one specified in -march=3081|4081|4180|4181|4281|5181|5280|5281.
+	  The value of this option overrides the default -march for gcc.
+
+	  This must not be empty for RSDK toolchain.
+
+choice
+  prompt "Selected target chip"
+
+config BR2_CONFIG_HW_VER_RTS3903
+  bool "rts3903/rts3904"
+
+config BR2_CONFIG_HW_VER_RTS3913
+  bool "rts3913/rts3914"
+endchoice
+
+comment "IPCam applications"
+source "$BR2_EXTERNAL_platform_PATH/package/Config.in"
+
